@@ -1,68 +1,54 @@
 {
   flake.modules.darwin.systemPreferences = {
     system.defaults = {
-      controlcenter = {
-        BatteryShowPercentage = true;
-        NowPlaying = false;
-      };
-
       NSGlobalDomain = {
-        "com.apple.sound.beep.volume" = 0.000;
+        # Appearance
         AppleInterfaceStyle = "Dark";
+
+        # Keyboard
         ApplePressAndHoldEnabled = false;
-        AppleShowAllExtensions = true;
-        InitialKeyRepeat = 20;
+        InitialKeyRepeat = 15;
         KeyRepeat = 2;
-        NSAutomaticCapitalizationEnabled = false;
-        NSAutomaticDashSubstitutionEnabled = false;
-        NSAutomaticQuoteSubstitutionEnabled = false;
-        NSAutomaticSpellingCorrectionEnabled = false;
-        NSAutomaticWindowAnimationsEnabled = false;
-        NSDocumentSaveNewDocumentsToCloud = false;
-        NSNavPanelExpandedStateForSaveMode = true;
-        PMPrintingExpandedStateForPrint = true;
-      };
 
-      LaunchServices.LSQuarantine = false;
+        # Scroll bars are currently always visible
+        AppleShowScrollBars = "Always";
 
-      trackpad = {
-        TrackpadRightClick = true;
-        TrackpadThreeFingerDrag = true;
-        Clicking = true;
-      };
+        # Natural scrolling
+        "com.apple.swipescrolldirection" = true;
 
-      finder = {
-        AppleShowAllFiles = true;
-        CreateDesktop = false;
-        FXDefaultSearchScope = "SCcf";
-        FXEnableExtensionChangeWarning = false;
-        FXPreferredViewStyle = "Nlsv";
-        QuitMenuItem = true;
-        ShowPathbar = true;
-        ShowStatusBar = true;
-        _FXShowPosixPathInTitle = true;
-        _FXSortFoldersFirst = true;
+        # Sound
+        "com.apple.sound.beep.feedback" = true;
       };
 
       dock = {
-        autohide = true;
-        expose-animation-duration = 0.15;
+        autohide = false;
+
+        orientation = "left";
+
+        magnification = false;
+        largesize = 16;
+
+        mineffect = "scale";
+
         show-recents = false;
-        showhidden = true;
-        persistent-apps = [ ];
-        tilesize = 30;
-        wvous-bl-corner = 1;
-        wvous-br-corner = 1;
-        wvous-tl-corner = 1;
-        wvous-tr-corner = 1;
+
+        tilesize = 17;
+
+        # Hot corners
+        wvous-bl-corner = 1; # disabled
+        wvous-br-corner = 10; # put display to sleep
+        wvous-tl-corner = 1; # disabled
+        wvous-tr-corner = 2; # Mission Control
       };
 
-      screencapture = {
-        type = "png";
-        disable-shadow = true;
-      };
+      trackpad = {
+        Clicking = true;
 
-      CustomUserPreferences.NSGlobalDomain."com.apple.mouse.linear" = true;
+        TrackpadThreeFingerDrag = true;
+
+        # Your current value is 0
+        TrackpadRightClick = false;
+      };
     };
   };
 }

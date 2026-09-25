@@ -29,7 +29,7 @@ in
       darwin.fonts
       # darwin.keyboard
       # darwin.mos
-      # darwin.systemPreferences
+      darwin.systemPreferences
       darwin.wallpaper
       darwin.users
     ];
