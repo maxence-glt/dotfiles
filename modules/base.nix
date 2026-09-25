@@ -30,6 +30,7 @@ in
       # darwin.keyboard
       # darwin.mos
       # darwin.systemPreferences
+      darwin.wallpaper
       darwin.users
     ];
   };
