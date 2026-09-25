@@ -17,7 +17,7 @@
         "com.apple.swipescrolldirection" = true;
 
         # Sound
-        "com.apple.sound.beep.feedback" = true;
+        "com.apple.sound.beep.feedback" = 1;
       };
 
       dock = {
