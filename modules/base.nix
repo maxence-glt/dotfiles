@@ -43,9 +43,10 @@ in
             # homeManager.aws
             # homeManager.brave
             # homeManager.btop
-            # homeManager.catppuccin
+            homeManager.catppuccin
             # homeManager.eza
             # homeManager.fastfetch
+            homeManager.fish
             # homeManager.fonts
             # homeManager.fzf
             # homeManager.git

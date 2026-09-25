@@ -24,7 +24,7 @@
 
         mode = {
           main.binding = {
-            alt-shift-enter = "exec-and-forget open -na alacritty";
+            alt-shift-enter = "exec-and-forget open -na kitty";
             alt-shift-b = "exec-and-forget open -a \"Brave Browser\"";
             alt-shift-t = "exec-and-forget open -a \"Telegram\"";
             alt-shift-f = "exec-and-forget open -a Finder";
@@ -120,7 +120,7 @@
             run = "move-node-to-workspace 1";
           }
           {
-            "if".app-id = "org.alacritty";
+            "if".app-id = "org.kovidgoyal.kitty";
             run = "move-node-to-workspace 2";
           }
           {
