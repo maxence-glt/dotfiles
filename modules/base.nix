@@ -23,6 +23,8 @@ in
   };
 
   flake.modules.darwin.base = {
+    nix.enable = false;
+
     imports = commonImports ++ [
       darwin.fonts
       # darwin.keyboard
