@@ -48,18 +48,19 @@ in
       homeManager.fish
       homeManager.fonts
       homeManager.fzf
-      # homeManager.git
+      homeManager.git
       # homeManager.go
       # homeManager.gpg
       # homeManager.k8s
       # homeManager.mos
-      # homeManager.neovim
+      homeManager.neovim
       # homeManager.opencode
       # homeManager.opentofu
       # homeManager.packages
       # homeManager.podman
       # homeManager.scripts
       # homeManager.starship
+      homeManager.spicetify
       # homeManager.tmux
       # homeManager.xdg
     ];
