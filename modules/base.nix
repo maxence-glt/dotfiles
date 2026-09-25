@@ -7,7 +7,7 @@ let
     ;
   commonImports = [
     generic.homeManagerIntegration
-    generic.nixSettings
+    # generic.nixSettings
     generic.primaryUser
     generic.primaryUserHome
     generic.profile

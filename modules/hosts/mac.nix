@@ -3,7 +3,7 @@ let
   inherit (config.flake.modules) darwin;
 in
 {
-  configurations.darwin."mac".module = {
+  configurations.darwin."max-5639".module = {
     imports = [
       darwin.base
       darwin.aerospace
