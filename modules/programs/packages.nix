@@ -18,11 +18,11 @@
           pipenv
           python3
           ripgrep
+          spicetify-cli
           telegram-desktop
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
           anki-bin
-          raycast
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
           anki

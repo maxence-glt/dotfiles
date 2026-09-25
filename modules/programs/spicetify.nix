@@ -1,12 +1,10 @@
+{ inputs, ... }:
 {
   flake.modules.homeManager.spicetify =
-    {
-      inputs,
-      pkgs,
-      ...
-    }:
+    { pkgs, ... }:
     let
-      spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.system};
+      spicePkgs =
+        inputs.spicetify-nix.legacyPackages.${pkgs.system};
     in
     {
       imports = [

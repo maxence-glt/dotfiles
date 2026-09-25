@@ -1,13 +1,10 @@
 {
   flake.modules.homeManager.neovim =
     {
-      config,
       pkgs,
       ...
     }:
     {
-      catppuccin.nvim.enable = false;
-
       programs.neovim = {
         enable = true;
         defaultEditor = true;
@@ -16,6 +13,7 @@
 
         extraPackages = with pkgs; [
           bash-language-server
+          clang-tools
           eslint
           golangci-lint
           gopls
@@ -40,22 +38,9 @@
         ];
       };
 
-      xdg.configFile = {
-        "nvim" = {
-          source = ./lazyvim;
-          recursive = true;
-        };
-
-        "nvim/lua/plugins/catppuccin.lua".text = ''
-          return {
-            {
-              "LazyVim/LazyVim",
-              opts = {
-                colorscheme = "catppuccin-${config.profile.appearance.catppuccin.flavor}",
-              },
-            },
-          }
-        '';
+      xdg.configFile."nvim" = {
+        source = ./config;
+        recursive = true;
       };
     };
 }

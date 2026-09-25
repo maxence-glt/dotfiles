@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
   inherit (config.flake.modules)
     generic
@@ -24,6 +24,8 @@ in
 
   flake.modules.darwin.base = {
     nix.enable = false;
+
+    nixpkgs.config.allowUnfree = true;
 
     imports = commonImports ++ [
       darwin.fonts
@@ -56,7 +58,7 @@ in
       homeManager.neovim
       # homeManager.opencode
       # homeManager.opentofu
-      # homeManager.packages
+      homeManager.packages
       # homeManager.podman
       # homeManager.scripts
       # homeManager.starship

@@ -35,6 +35,8 @@
     };
 
     import-tree.url = "github:denful/import-tree";
+
+    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
   };
 
   outputs =
