@@ -41,14 +41,13 @@ in
       homeManager.kitty
       # homeManager.atuin
       # homeManager.aws
-      # homeManager.brave
-      # homeManager.btop
+      homeManager.btop
       homeManager.catppuccin
       # homeManager.eza
       # homeManager.fastfetch
       homeManager.fish
-      # homeManager.fonts
-      # homeManager.fzf
+      homeManager.fonts
+      homeManager.fzf
       # homeManager.git
       # homeManager.go
       # homeManager.gpg
@@ -63,7 +62,6 @@ in
       # homeManager.starship
       # homeManager.tmux
       # homeManager.xdg
-      # homeManager.zsh
     ];
   };
 }

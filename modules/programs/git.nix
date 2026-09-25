@@ -5,25 +5,34 @@
       programs = {
         git = {
           enable = true;
+
           settings = {
             user = {
-              inherit (config.profile) email;
-              name = config.profile.fullName;
+              name = "maxence-glt";
+              email = "maxencegilloteaux2023@gmail.com";
             };
-            pull.rebase = true;
-          };
-          signing = {
-            key = config.profile.gitKey;
-            format = "openpgp";
-            signByDefault = true;
+
+            init.defaultBranch = "main";
+
+            core = {
+              editor = "nvim";
+            };
+
+            pull = {
+              rebase = true;
+            };
+
+            push = {
+              autoSetupRemote = true;
+            };
           };
         };
 
         delta = {
           enable = true;
           enableGitIntegration = true;
+
           options = {
-            keep-plus-minus-markers = true;
             line-numbers = true;
             navigate = true;
           };
@@ -31,16 +40,6 @@
 
         lazygit = {
           enable = true;
-
-          settings = {
-            gui.showNumstatInFilesView = true;
-
-            git.diffRenderers = [
-              {
-                command = "delta --paging=never";
-              }
-            ];
-          };
         };
       };
     };

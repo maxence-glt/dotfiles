@@ -53,7 +53,7 @@
 
           enable_audio_bell = "no";
 
-          # shell = "${pkgs.fish}/bin/fish";
+          shell = "${pkgs.fish}/bin/fish";
           editor = "nvim";
 
           shell_integration = "no-cursor";
