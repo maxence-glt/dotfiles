@@ -13,15 +13,15 @@
       };
 
       config.profile = {
-        email = "alexander.nabokikh@olx.pl";
-        fullName = "Alexander Nabokikh";
-        gitKey = "C5810093";
+        email = "maxencegilloteaux2023@gmail.com";
+        fullName = "Maxence Gilloteaux";
+        gitKey = "TODO";
         avatar = ./avatar.jpg;
         wallpaper = ./wallpaper.jpg;
 
         appearance = {
           catppuccin = {
-            flavor = "mocha";
+            flavor = "macchiato";
             accent = "lavender";
           };
 
@@ -46,20 +46,20 @@
             };
 
             monospace = {
-              family = "MesloLGS Nerd Font Mono";
-              package = pkgs.nerd-fonts.meslo-lg;
-              size = 11;
+                family = "FiraCode Nerd Font Mono";
+                package = pkgs.nerd-fonts.fira-code;
+                size = 11;
             };
 
             terminalSize = {
               linux = 12;
-              darwin = 15;
+              darwin = 12;
             };
           };
         };
 
         locale = {
-          timezone = "Europe/Warsaw";
+          timezone = "America/Chicago";
           default = "en_US.UTF-8";
           extra = {
             LC_ADDRESS = "en_IE.UTF-8";
