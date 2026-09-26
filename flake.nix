@@ -37,6 +37,8 @@
     import-tree.url = "github:denful/import-tree";
 
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+
+    nixcord.url = "github:4evy/nixcord";
   };
 
   outputs =

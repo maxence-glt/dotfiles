@@ -56,6 +56,7 @@ in
       # homeManager.k8s
       # homeManager.mos
       homeManager.neovim
+      homeManager.nixcord
       # homeManager.opencode
       # homeManager.opentofu
       homeManager.packages
