@@ -9,6 +9,10 @@
       home.packages =
         with pkgs;
         [
+          cmake
+          llvmPackages_latest.clang
+          llvmPackages_latest.clang-tools
+          llvmPackages.lldb
           dig
           fd
           jq

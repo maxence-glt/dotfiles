@@ -2,7 +2,6 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
--- You use a Nerd Font in your terminal.
 vim.g.have_nerd_font = true
 
 -- [[ Options ]]
@@ -170,7 +169,6 @@ require("lazy").setup({
 	{
 		"nvim-telescope/telescope.nvim",
 		event = "VimEnter",
-		branch = "0.1.x",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			{
@@ -282,7 +280,7 @@ require("lazy").setup({
 
 					local client = vim.lsp.get_client_by_id(event.data.client_id)
 
-					if client and client.supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight) then
+					if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight) then
 						local highlight_group =
 							vim.api.nvim_create_augroup("kickstart-lsp-highlight", { clear = false })
 
@@ -310,7 +308,7 @@ require("lazy").setup({
 						})
 					end
 
-					if client and client.supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint) then
+					if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint) then
 						map("<leader>th", function()
 							vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
 						end, "[T]oggle Inlay [H]ints")
@@ -323,7 +321,12 @@ require("lazy").setup({
 
 			-- Keep the same LSPs your old config enabled.
 			local servers = {
-				clangd = {},
+				clangd = {
+					cmd = {
+						"clangd",
+						"--query-driver=/etc/profiles/per-user/maxencegilloteaux/bin/clang++",
+					},
+				},
 				lua_ls = {
 					settings = {
 						Lua = {
@@ -478,14 +481,18 @@ require("lazy").setup({
 		end,
 	},
 
-	-- Treesitter. Use the rewritten main branch on Nvim 0.12+, and the
-	-- compatibility master branch on Nvim 0.11.
+	-- Treesitter using the new main-branch API.
 	{
 		"nvim-treesitter/nvim-treesitter",
-		branch = vim.fn.has("nvim-0.12") == 1 and "main" or "master",
+		branch = "main",
 		lazy = false,
 		build = ":TSUpdate",
+
 		config = function()
+			local treesitter = require("nvim-treesitter")
+
+			treesitter.setup({})
+
 			local ensure_installed = {
 				"bash",
 				"c",
@@ -500,63 +507,54 @@ require("lazy").setup({
 				"vimdoc",
 			}
 
-			if vim.fn.has("nvim-0.12") == 1 then
-				local treesitter = require("nvim-treesitter")
+			treesitter.install(ensure_installed)
 
-				-- Keep your old parser list installed.
-				treesitter.install(ensure_installed)
-
-				local available = {}
-				for _, lang in ipairs(treesitter.get_available()) do
-					available[lang] = true
-				end
-
-				vim.api.nvim_create_autocmd("FileType", {
-					desc = "Enable Treesitter highlighting and indentation",
-					callback = function(event)
-						local ft = vim.bo[event.buf].filetype
-						local lang = vim.treesitter.language.get_lang(ft)
-
-						if not lang or not available[lang] then
-							return
-						end
-
-						-- Equivalent to the old auto_install behavior for filetypes you open.
-						if not pcall(vim.treesitter.start, event.buf, lang) then
-							treesitter.install(lang)
-							return
-						end
-
-						-- Your old config disabled Treesitter indentation for Ruby.
-						if ft ~= "ruby" then
-							vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-						end
-
-						-- Your old config used Vim regex highlighting in addition to
-						-- Treesitter for Ruby.
-						if ft == "ruby" then
-							vim.bo[event.buf].syntax = "ON"
-						end
-					end,
-				})
-			else
-				-- nvim-treesitter's old API, retained for Neovim 0.11 compatibility.
-				require("nvim-treesitter.configs").setup({
-					ensure_installed = ensure_installed,
-					auto_install = true,
-					highlight = {
-						enable = true,
-						additional_vim_regex_highlighting = { "ruby" },
-					},
-					indent = {
-						enable = true,
-						disable = { "ruby" },
-					},
-				})
+			local available = {}
+			for _, lang in ipairs(treesitter.get_available()) do
+				available[lang] = true
 			end
+
+			vim.api.nvim_create_autocmd("FileType", {
+				desc = "Enable Treesitter highlighting and indentation",
+
+				callback = function(event)
+					local buf = event.buf
+					local ft = vim.bo[buf].filetype
+					local lang = vim.treesitter.language.get_lang(ft)
+
+					if not lang or not available[lang] then
+						return
+					end
+
+					local function start()
+						if not vim.api.nvim_buf_is_valid(buf) then
+							return
+						end
+
+						pcall(vim.treesitter.start, buf, lang)
+
+						if ft ~= "ruby" then
+							vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+						end
+
+						if ft == "ruby" then
+							vim.bo[buf].syntax = "ON"
+						end
+					end
+
+					local parser_files = vim.api.nvim_get_runtime_file("parser/" .. lang .. ".*", false)
+
+					if #parser_files > 0 then
+						start()
+					else
+						treesitter.install(lang):await(function()
+							vim.schedule(start)
+						end)
+					end
+				end,
+			})
 		end,
 	},
-
 	-- These are the same extra Kickstart plugin modules your old init.lua loaded.
 	-- Copy lua/kickstart/plugins/ from the old config alongside this init.lua.
 	require("kickstart.plugins.indent_line"),

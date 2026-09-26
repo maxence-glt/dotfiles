@@ -13,7 +13,6 @@
 
         extraPackages = with pkgs; [
           bash-language-server
-          clang-tools
           eslint
           golangci-lint
           gopls
