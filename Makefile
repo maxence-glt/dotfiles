@@ -29,7 +29,7 @@ install-nix-darwin:
 
 darwin-rebuild:
 	@echo "Rebuilding darwin configuration..."
-	@sudo /run/current-system/sw/bin/darwin-rebuild switch --flake "$(FLAKE)"
+	@sudo darwin-rebuild switch --flake "$(FLAKE)"
 	@echo "Darwin rebuild complete."
 
 nixos-rebuild:

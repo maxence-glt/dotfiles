@@ -37,8 +37,9 @@
           window_border_width = "1.5pt";
           draw_minimal_borders = "yes";
 
+          window_margin_width = 0;
           window_padding_width = 0;
-          window_margin_width = 2;
+          placement_strategy = "center";
 
           tab_bar_edge = "top";
           tab_bar_align = "left";
@@ -62,7 +63,7 @@
         keybindings = {
           "f1" = "launch --cwd=current";
           "f2" = "launch --cwd=current --type=tab";
-          "f3" = "launch --type=tab --cwd=root";
+          "cmd+m" = "toggle_fullscreen";
         };
       };
     };

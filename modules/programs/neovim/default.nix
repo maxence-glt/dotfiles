@@ -27,6 +27,7 @@
           ruff
           shellcheck
           shfmt
+          statix
           stylua
           tflint
           tofu-ls

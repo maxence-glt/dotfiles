@@ -17,6 +17,7 @@
           fd
           jq
           nh
+          ninja
           nodejs
           openconnect
           pipenv

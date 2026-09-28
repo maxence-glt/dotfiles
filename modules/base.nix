@@ -56,7 +56,7 @@ in
       # homeManager.k8s
       # homeManager.mos
       homeManager.neovim
-      homeManager.nixcord
+      # homeManager.nixcord
       # homeManager.opencode
       # homeManager.opentofu
       homeManager.packages
@@ -64,7 +64,7 @@ in
       # homeManager.scripts
       # homeManager.starship
       homeManager.spicetify
-      # homeManager.tmux
+      homeManager.tmux
       # homeManager.xdg
     ];
   };

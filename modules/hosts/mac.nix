@@ -6,7 +6,7 @@ in
   configurations.darwin."max-5639".module = {
     imports = [
       darwin.base
-      darwin.aerospace
+      # darwin.aerospace
     ];
 
     primaryUser = "maxencegilloteaux";

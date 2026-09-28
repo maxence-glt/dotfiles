@@ -14,14 +14,6 @@
         enable = true;
         preferAbbrs = true;
 
-        shellInit = ''
-          fish_add_path /etc/profiles/per-user/$USER/bin
-          fish_add_path /run/current-system/sw/bin
-          fish_add_path /nix/var/nix/profiles/default/bin
-          fish_add_path ~/.nix-profile/bin
-          fish_add_path ~/.cargo/bin
-        '';
-
         shellAbbrs = {
           g = "git";
           gs = "git status";
@@ -33,6 +25,12 @@
           c = "clear";
           ".." = "cd ..";
         };
+
+        interactiveShellInit = ''
+            fish_add_path --global /etc/profiles/per-user/$USER/bin
+            fish_add_path --global /run/current-system/sw/bin
+            fish_add_path --global /nix/var/nix/profiles/default/bin
+          '';
 
         functions = {
           mkcd = ''

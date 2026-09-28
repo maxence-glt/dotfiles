@@ -41,6 +41,10 @@ vim.opt.relativenumber = true
 vim.opt.mouse = "a"
 vim.opt.showmode = false
 
+vim.diagnostic.config({
+	signs = false,
+})
+
 vim.schedule(function()
 	vim.opt.clipboard = "unnamedplus"
 end)
@@ -188,6 +192,10 @@ require("lazy").setup({
 			telescope.setup({
 				defaults = {
 					layout_strategy = "vertical",
+					layout_config = {
+						width = 0.95,
+						height = 0.95,
+					},
 					path_display = { "filename_first" },
 					file_ignore_patterns = {
 						"build",
@@ -217,7 +225,6 @@ require("lazy").setup({
 
 			vim.keymap.set("n", "<leader>/", function()
 				builtin.current_buffer_fuzzy_find(themes.get_dropdown({
-					winblend = 0,
 					previewer = false,
 				}))
 			end, { desc = "Fuzzily search in current buffer" })
@@ -487,6 +494,13 @@ require("lazy").setup({
 		branch = "main",
 		lazy = false,
 		build = ":TSUpdate",
+
+		opts = {
+			indent = {
+				enable = true,
+				disable = { "nix" },
+			},
+		},
 
 		config = function()
 			local treesitter = require("nvim-treesitter")

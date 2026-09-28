@@ -9,6 +9,7 @@ return {
 			sh = { "shellcheck" },
 			python = { "ruff" },
 			markdown = { "markdownlint" },
+			nix = { "statix" },
 		}
 
 		vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
