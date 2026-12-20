@@ -46,9 +46,9 @@
             };
 
             monospace = {
-                family = "FiraCode Nerd Font Mono";
-                package = pkgs.nerd-fonts.fira-code;
-                size = 11;
+              family = "FiraCode Nerd Font Mono";
+              package = pkgs.nerd-fonts.fira-code;
+              size = 11;
             };
 
             terminalSize = {

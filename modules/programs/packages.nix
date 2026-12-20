@@ -10,6 +10,7 @@
         with pkgs;
         [
           cmake
+          conan
           llvmPackages_latest.clang
           llvmPackages_latest.clang-tools
           llvmPackages.lldb
@@ -31,7 +32,7 @@
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
           anki
-          gcc
+          (lib.setPrio 100 gcc)
           gnumake
           unzip
           wl-clipboard

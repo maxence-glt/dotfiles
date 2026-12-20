@@ -4,7 +4,7 @@ FLAKE ?= .\#$(HOSTNAME)
 EXPERIMENTAL ?= --extra-experimental-features "nix-command flakes"
 
 .PHONY: help install-nix install-nix-darwin darwin-rebuild nixos-rebuild \
-	nix-gc flake-update flake-check fmt
+	nix-gc flake-update flake-check fmt linux-rebuild
 
 help:
 	@echo "Available targets:"
@@ -16,6 +16,7 @@ help:
 	@echo "  flake-update         - Update flake inputs"
 	@echo "  flake-check          - Check the flake for issues"
 	@echo "  fmt                  - Format the repository"
+	@echo "  linux-rebuild        - Rebuild Linux Home Manager configuration"
 
 install-nix:
 	@echo "Installing Nix..."
@@ -54,3 +55,8 @@ flake-check:
 
 fmt:
 	@nix fmt
+
+linux-rebuild:
+	@echo "Rebuilding Linux Home Manager configuration..."
+	@nix $(EXPERIMENTAL) run --inputs-from . home-manager#home-manager -- switch --flake ".#mint" -b backup
+	@echo "Linux rebuild complete."

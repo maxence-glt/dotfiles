@@ -27,10 +27,10 @@
         };
 
         interactiveShellInit = ''
-            fish_add_path --global /etc/profiles/per-user/$USER/bin
-            fish_add_path --global /run/current-system/sw/bin
-            fish_add_path --global /nix/var/nix/profiles/default/bin
-          '';
+          fish_add_path --global /etc/profiles/per-user/$USER/bin
+          fish_add_path --global /run/current-system/sw/bin
+          fish_add_path --global /nix/var/nix/profiles/default/bin
+        '';
 
         functions = {
           mkcd = ''

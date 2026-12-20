@@ -7,8 +7,9 @@
 
     programs.nixcord = {
       enable = true;
+      discord.electron.enable = true;
 
-      discord.vencord.enable = true;
+      discord.electron.clientMod = "vencord";
     };
   };
 }

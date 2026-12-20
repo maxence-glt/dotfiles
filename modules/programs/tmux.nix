@@ -220,21 +220,21 @@
 
           # Your newer global project picker
           bind -n C-f display-popup -E cd-to-project
-          
+
           # ------------------------------------------------------------
           # Status
           # ------------------------------------------------------------
-      
+
           set -g status-position top
-      
+
           # Windows on left
           set -g status-left ""
           set -g status-left-length 0
-      
+
           # Right side
           set -g status-right ""
           set -g status-right-length 100
-      
+
           # IMPORTANT: load tmux-cpu AFTER status-right has been created
           run-shell "${pkgs.tmuxPlugins.cpu.rtp}"
 
