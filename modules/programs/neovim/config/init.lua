@@ -331,9 +331,19 @@ require("lazy").setup({
 				clangd = {
 					cmd = {
 						"clangd",
-						"--query-driver=/etc/profiles/per-user/maxencegilloteaux/bin/clang++",
+						"--completion-style=detailed",
 					},
 				},
+				cmake = {},
+				nixd = {},
+				bashls = {},
+				gopls = {},
+				pyright = {},
+				ruff = {},
+				yamlls = {},
+				tofu_ls = {},
+				tflint = {},
+				marksman = {},
 				lua_ls = {
 					settings = {
 						Lua = {
@@ -344,7 +354,6 @@ require("lazy").setup({
 					},
 				},
 			}
-
 			for server_name, server in pairs(servers) do
 				server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
 
@@ -381,7 +390,14 @@ require("lazy").setup({
 				}
 			end,
 			formatters_by_ft = {
+				c = { "clang_format" },
+				cpp = { "clang_format" },
 				lua = { "stylua" },
+				nix = { "nixfmt" },
+				sh = { "shfmt" },
+				bash = { "shfmt" },
+				python = { "ruff_format" },
+				go = { "goimports" },
 			},
 		},
 	},

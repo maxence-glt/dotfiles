@@ -12,29 +12,46 @@
         vimAlias = true;
 
         extraPackages = with pkgs; [
-          bash-language-server
-          eslint
+          # C/C++
+          clang-tools
+          cmake-language-server
+
+          # Go
           golangci-lint
           gopls
           gotools
-          hadolint
-          lua-language-server
-          markdownlint-cli
-          nixd
-          nixfmt
-          prettier
+
+          # Python
           pyright
           ruff
+
+          # Lua
+          lua-language-server
+          stylua
+
+          # Nix
+          nixd
+          nixfmt
+          statix
+          deadnix
+
+          # Shell
+          bash-language-server
           shellcheck
           shfmt
-          statix
-          stylua
+
+          # Infrastructure
+          hadolint
           tflint
           tofu-ls
-          tree-sitter
-          typescript-language-server
-          vscode-langservers-extracted
           yaml-language-server
+
+          # Markdown
+          markdownlint-cli
+          marksman
+
+          # Utilities
+          tree-sitter
         ];
       };
 

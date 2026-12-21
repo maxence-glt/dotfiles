@@ -16,16 +16,13 @@
           llvmPackages.lldb
           dig
           fd
-          jq
           nh
           ninja
           nodejs
-          openconnect
           pipenv
           python3
           ripgrep
           spicetify-cli
-          telegram-desktop
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
           anki-bin
