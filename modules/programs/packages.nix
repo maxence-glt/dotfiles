@@ -6,6 +6,25 @@
       ...
     }:
     {
+      home.file.".clang-format".text = ''
+        BasedOnStyle: LLVM
+        IndentWidth: 4
+        TabWidth: 4
+        UseTab: Never
+        ColumnLimit: 100
+        ContinuationIndentWidth: 4
+        AccessModifierOffset: -4
+
+        DerivePointerAlignment: false
+        PointerAlignment: Right
+        ReferenceAlignment: Right
+
+        BreakBeforeBraces: Attach
+        AllowShortFunctionsOnASingleLine: Inline
+
+        NamespaceIndentation: None
+        FixNamespaceComments: true
+      '';
       home.packages =
         with pkgs;
         [

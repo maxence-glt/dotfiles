@@ -562,8 +562,11 @@ require("lazy").setup({
 						end
 
 						pcall(vim.treesitter.start, buf, lang)
-
-						if ft ~= "ruby" then
+						if ft == "cmake" then
+							vim.bo[buf].indentexpr = ""
+							vim.bo[buf].cindent = false
+							vim.bo[buf].smartindent = false
+						elseif ft ~= "ruby" then
 							vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 						end
 
