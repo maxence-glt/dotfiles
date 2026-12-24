@@ -41,6 +41,7 @@ nixos-rebuild:
 nix-gc:
 	@echo "Collecting Nix garbage..."
 	@sudo nix-collect-garbage -d
+	@sudo nix store optimize
 	@echo "Garbage collection complete."
 
 flake-update:
