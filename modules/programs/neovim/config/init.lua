@@ -330,7 +330,7 @@ require("lazy").setup({
 			local servers = {
 				clangd = {
 					cmd = {
-						"clangd",
+						vim.fn.has("mac") == 1 and "clangd-unwrapped" or "clangd",
 						"--completion-style=detailed",
 					},
 				},
