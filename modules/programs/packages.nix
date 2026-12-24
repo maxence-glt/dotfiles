@@ -32,7 +32,8 @@
           conan
           llvmPackages_latest.clang
           llvmPackages_latest.clang-tools
-          llvmPackages.lldb
+          llvmPackages_latest.llvm
+          llvmPackages_latest.lld
           dig
           fd
           nh
@@ -45,13 +46,15 @@
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
           anki-bin
+          llvmPackages.lldb
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
           anki
+          llvmPackages_latest.lldb
           (lib.setPrio 100 gcc)
           gnumake
           unzip
-          wl-clipboard
+          xclip
         ];
     };
 }
