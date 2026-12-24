@@ -13,7 +13,6 @@
 
         extraPackages = with pkgs; [
           # C/C++
-          clang-tools
           cmake-language-server
 
           # Go
