@@ -104,6 +104,23 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
+	-- Open binaries with nvim -b or toggle hex view with Space t x.
+	{
+		"RaafatTurki/hex.nvim",
+		lazy = false,
+		opts = {
+			dump_cmd = "xxd -c 16",
+			assemble_cmd = "xxd -r -c 16",
+			is_file_binary_pre_read = function()
+				local ext = vim.fn.expand("%:e"):lower()
+				return vim.bo.binary or ext == "bin" or ext == "exe"
+			end,
+		},
+		keys = {
+			{ "<leader>tx", "<cmd>HexToggle<CR>", desc = "Toggle hex view" },
+		},
+	},
+
 	-- Git signs in the gutter.
 	{
 		"lewis6991/gitsigns.nvim",
