@@ -36,6 +36,8 @@
           llvmPackages_latest.lld
           dig
           fd
+          mtr
+          nasm
           nh
           ninja
           nodejs

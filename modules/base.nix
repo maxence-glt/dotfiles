@@ -41,31 +41,21 @@ in
     imports = [
       generic.profile
       homeManager.kitty
-      # homeManager.atuin
-      # homeManager.aws
       homeManager.btop
       homeManager.catppuccin
-      # homeManager.eza
-      # homeManager.fastfetch
+      homeManager.eza
+      homeManager.fastfetch
       homeManager.fish
       homeManager.fonts
       homeManager.fzf
       homeManager.git
-      # homeManager.go
-      # homeManager.gpg
-      # homeManager.k8s
-      # homeManager.mos
+      homeManager.go
       homeManager.neovim
       homeManager.nixcord
-      # homeManager.opencode
-      # homeManager.opentofu
       homeManager.packages
-      # homeManager.podman
-      # homeManager.scripts
-      # homeManager.starship
+      homeManager.scripts
       homeManager.spicetify
       homeManager.tmux
-      # homeManager.xdg
     ];
   };
 }
