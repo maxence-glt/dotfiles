@@ -121,6 +121,21 @@ require("lazy").setup({
 		},
 	},
 
+	{
+		"stevearc/oil.nvim",
+		dependencies = { "nvim-tree/nvim-web-devicons" },
+		lazy = false,
+		opts = {
+			default_file_explorer = true,
+			view_options = {
+				show_hidden = true,
+			},
+		},
+		keys = {
+			{ "-", "<cmd>Oil<cr>", desc = "Open parent directory" },
+		},
+	},
+
 	-- Git signs in the gutter.
 	{
 		"lewis6991/gitsigns.nvim",
@@ -424,28 +439,16 @@ require("lazy").setup({
 		"hrsh7th/nvim-cmp",
 		event = "InsertEnter",
 		dependencies = {
-			{
-				"L3MON4D3/LuaSnip",
-				build = (function()
-					if vim.fn.has("win32") == 1 or vim.fn.executable("make") == 0 then
-						return
-					end
-					return "make install_jsregexp"
-				end)(),
-			},
-			"saadparwaiz1/cmp_luasnip",
 			"hrsh7th/cmp-nvim-lsp",
 			"hrsh7th/cmp-path",
 		},
 		config = function()
 			local cmp = require("cmp")
-			local luasnip = require("luasnip")
-			luasnip.config.setup({})
 
 			cmp.setup({
 				snippet = {
 					expand = function(args)
-						luasnip.lsp_expand(args.body)
+						vim.snippet.lsp_expand(args.body)
 					end,
 				},
 				completion = {
@@ -459,13 +462,13 @@ require("lazy").setup({
 					["<Tab>"] = cmp.mapping.confirm({ select = true }),
 					["<C-Space>"] = cmp.mapping.complete({}),
 					["<C-l>"] = cmp.mapping(function()
-						if luasnip.expand_or_locally_jumpable() then
-							luasnip.expand_or_jump()
+						if vim.snippet.expand_or_locally_jumpable() then
+							vim.snippet.expand_or_jump()
 						end
 					end, { "i", "s" }),
 					["<C-h>"] = cmp.mapping(function()
-						if luasnip.locally_jumpable(-1) then
-							luasnip.jump(-1)
+						if vim.snippet.locally_jumpable(-1) then
+							vim.snippet.jump(-1)
 						end
 					end, { "i", "s" }),
 				}),
@@ -475,7 +478,6 @@ require("lazy").setup({
 						group_index = 0,
 					},
 					{ name = "nvim_lsp" },
-					{ name = "luasnip" },
 					{ name = "path" },
 				},
 			})
@@ -609,7 +611,6 @@ require("lazy").setup({
 	-- Copy lua/kickstart/plugins/ from the old config alongside this init.lua.
 	require("kickstart.plugins.indent_line"),
 	require("kickstart.plugins.autopairs"),
-	require("kickstart.plugins.neo-tree"),
 	require("kickstart.plugins.gitsigns"),
 }, {
 	ui = {

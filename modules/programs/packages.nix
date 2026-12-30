@@ -28,7 +28,7 @@
       home.packages =
         with pkgs;
         [
-          cmake
+          cmakeCurses
           conan
           llvmPackages_latest.clang
           llvmPackages_latest.clang-tools
@@ -55,7 +55,10 @@
           llvmPackages_latest.lldb
           (lib.setPrio 100 gcc)
           gnumake
+          heaptrack
+          kdePackages.kcachegrind
           unzip
+          valgrind
           xclip
         ];
     };
