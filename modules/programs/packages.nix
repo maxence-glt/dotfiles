@@ -29,7 +29,6 @@
         with pkgs;
         [
           cmakeCurses
-          conan
           llvmPackages_latest.clang
           llvmPackages_latest.clang-tools
           llvmPackages_latest.llvm
