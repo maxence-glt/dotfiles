@@ -448,7 +448,7 @@ require("lazy").setup({
 			cmp.setup({
 				snippet = {
 					expand = function(args)
-						vim.snippet.lsp_expand(args.body)
+						vim.snippet.expand(args.body)
 					end,
 				},
 				completion = {
@@ -462,12 +462,12 @@ require("lazy").setup({
 					["<Tab>"] = cmp.mapping.confirm({ select = true }),
 					["<C-Space>"] = cmp.mapping.complete({}),
 					["<C-l>"] = cmp.mapping(function()
-						if vim.snippet.expand_or_locally_jumpable() then
-							vim.snippet.expand_or_jump()
+						if vim.snippet.active({ direction = 1 }) then
+							vim.snippet.jump(1)
 						end
 					end, { "i", "s" }),
 					["<C-h>"] = cmp.mapping(function()
-						if vim.snippet.locally_jumpable(-1) then
+						if vim.snippet.active({ direction = -1 }) then
 							vim.snippet.jump(-1)
 						end
 					end, { "i", "s" }),

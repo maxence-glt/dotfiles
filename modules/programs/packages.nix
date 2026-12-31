@@ -14,6 +14,7 @@
         ColumnLimit: 100
         ContinuationIndentWidth: 4
         AccessModifierOffset: -4
+        IndentCaseLabels: true
 
         DerivePointerAlignment: false
         PointerAlignment: Right
